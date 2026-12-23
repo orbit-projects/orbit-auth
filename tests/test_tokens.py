@@ -22,7 +22,7 @@ from orbit.asgi import Request
 from orbit.errors import SecurityError
 from orbit.security.context import bind_principal
 
-from orbit_auth import BearerAuthenticator, Identity, Token, TokenRevocationStore
+from orbit_auth import BearerAuthenticator, Identity, Principal, Token, TokenRevocationStore
 
 
 def token(*, token_id: str = "token-1", expires: datetime | None = None) -> Token:
@@ -35,14 +35,15 @@ def token(*, token_id: str = "token-1", expires: datetime | None = None) -> Toke
     )
 
 
-def test_security_context_accepts_an_opaque_authenticated_value() -> None:
-    """Core transports package-owned principals without importing their concrete model."""
-    value = object()
-    token = bind_principal(value)
+def test_security_context_accepts_an_auth_principal() -> None:
+    """Orbit Auth principals satisfy Core's shared request-context model."""
     from orbit.security.context import current_principal, reset_principal
 
+    value = Principal(identity=Identity(subject="user-1", provider="test"))
+    token = bind_principal(value)
+
     try:
-        assert current_principal() is value
+        assert current_principal() == value
     finally:
         reset_principal(token)
     assert current_principal() is None
