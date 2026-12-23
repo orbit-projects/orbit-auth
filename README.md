@@ -61,6 +61,7 @@ all 103 tests, Ruff lint and format checks, strict mypy, dependency audits, and 
 pass locally. Hosted CI and provider-specific identity interoperability remain release gates. The
 alpha status is not a production certification or a substitute for threat modeling and
 identity-provider validation.
+The package supports CPython 3.11 through 3.14.
 
 ## Documentation and development
 

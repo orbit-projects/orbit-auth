@@ -9,3 +9,4 @@ before a stable release.
   and cover authenticated route authorization through the public ASGI boundary.
 - Introduce provider-neutral authentication and authorization capabilities, including opt-in Basic
   and bearer authentication, token/JWKS/OAuth contracts, and role/policy authorization.
+- State the supported CPython 3.11–3.14 range in the README.
