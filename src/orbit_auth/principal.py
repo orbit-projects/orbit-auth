@@ -13,16 +13,15 @@
 # limitations under the License.
 """Authorization principal derived from a verified identity."""
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from orbit.security.principal import Principal as CorePrincipal
+from pydantic import Field, StrictStr, field_validator
 
 from orbit_auth.identity import Identity
 from orbit_auth.roles import validate_role_collection
 
 
-class Principal(BaseModel):
-    """A validated identity and its provider-confirmed role labels."""
-
-    model_config = ConfigDict(frozen=True, extra="forbid", validate_default=True)
+class Principal(CorePrincipal):
+    """A Core-compatible principal with an Orbit Auth identity and validated roles."""
 
     identity: Identity
     roles: frozenset[StrictStr] = Field(default_factory=frozenset)

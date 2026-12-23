@@ -33,6 +33,9 @@ application ──> optional provider adapter ──> orbit-auth contracts
 - **Identity and token models** validate and freeze bounded claims, roles, scopes, times, and
   provider identifiers. These models represent verified input only when constructed by a trusted
   authenticator/verifier; constructing a model does not verify an external credential.
+- **Core composition** uses Core's immutable identity and principal models as the shared request
+  context contract. Orbit Auth's public `Identity` and `Principal` types extend those models, so
+  configured authenticators and the route authorizer compose through Core's ASGI boundary.
 - **JWKS models** hold a bounded, time-limited key snapshot. They do not fetch keys, validate
   signatures, enforce algorithm policy, or implement refresh and rotation.
 - **Authorization** supplies exact role matching and a named in-process policy registry. Unknown

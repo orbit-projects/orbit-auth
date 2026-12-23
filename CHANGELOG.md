@@ -5,5 +5,7 @@ before a stable release.
 
 ## Unreleased
 
+- Make Orbit Auth identity and principal models compatible with Core's shared security context,
+  and cover authenticated route authorization through the public ASGI boundary.
 - Introduce provider-neutral authentication and authorization capabilities, including opt-in Basic
   and bearer authentication, token/JWKS/OAuth contracts, and role/policy authorization.
