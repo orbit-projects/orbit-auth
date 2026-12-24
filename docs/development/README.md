@@ -17,8 +17,10 @@ Credential-bearing live tests must be opt-in and use dedicated non-production id
 
 The current local quality matrix passes on CPython 3.11, 3.12, 3.13, and 3.14: all 104 tests,
 Ruff lint and format checks, strict mypy, dependency audits, and wheel/sdist builds pass on each
-interpreter. Editable Core is skipped by pip-audit and is audited in its own repository. These are
-local results; hosted CI and provider interoperability remain separate evidence.
+interpreter. Editable Core is skipped by pip-audit and is audited in its own repository. Hosted CI
+also installs each built archive into a separate temporary target without resolving dependencies
+and verifies imports from both targets. These are local and hosted package checks; provider
+interoperability remains separate evidence.
 
 ## Release readiness
 
