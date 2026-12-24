@@ -68,3 +68,39 @@ async def test_auth_models_compose_with_core_asgi_route_authorization() -> None:
 
     assert messages[0]["status"] == 200
     assert messages[1]["body"] == b"operator"
+
+
+async def test_auth_models_fail_closed_when_route_role_is_missing() -> None:
+    """A valid principal without the route role receives Core's standard forbidden response."""
+    principal = Principal(
+        identity=Identity(subject="reader", provider="test"), roles=frozenset({"read"})
+    )
+    application = Application(ApplicationConfig(name="auth-denial-integration"))
+
+    @application.router.route("/private", name="private", roles=frozenset({"write"}))
+    async def private(request: Request) -> Response:
+        del request
+        return Response.text("unreachable")
+
+    asgi = ASGIApplication(
+        application,
+        authenticator=StaticAuthenticator(principal),
+        authorizer=RoleAuthorizer(),
+    )
+    messages: list[dict[str, Any]] = []
+
+    async def receive() -> dict[str, Any]:
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    async def send(message: dict[str, Any]) -> None:
+        messages.append(message)
+
+    async with application.running():
+        await asgi(
+            {"type": "http", "method": "GET", "path": "/private", "headers": []},
+            receive,
+            send,
+        )
+
+    assert messages[0]["status"] == 403
+    assert b"security.forbidden" in messages[1]["body"]
