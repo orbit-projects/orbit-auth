@@ -56,9 +56,9 @@ class OAuthAuthorizationRequest(BaseModel):
     @field_validator("code_challenge")
     @classmethod
     def validate_code_challenge(cls, value: str | None) -> str | None:
-        """Require RFC 7636 base64url challenge text when PKCE is supplied."""
+        """Require base64url text for the supported S256 PKCE challenge."""
         if value is not None and not all(
-            (character.isascii() and character.isalnum()) or character in "-._~"
+            (character.isascii() and character.isalnum()) or character in "-_"
             for character in value
         ):
             raise ValueError("code_challenge must use base64url characters.")
@@ -84,6 +84,8 @@ class OAuthAuthorizationRequest(BaseModel):
         """
         if self.code_challenge is not None and self.code_challenge_method is None:
             raise ValueError("code_challenge_method=S256 is required with a PKCE challenge.")
+        if self.code_challenge is not None and len(self.code_challenge) != 43:
+            raise ValueError("S256 code_challenge must contain exactly 43 base64url characters.")
         if self.code_challenge_method is not None and self.code_challenge is None:
             raise ValueError("code_challenge is required when a method is supplied.")
         if self.code_challenge_method == "plain":
