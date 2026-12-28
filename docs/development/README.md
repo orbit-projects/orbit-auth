@@ -15,12 +15,11 @@ Keep vendor SDKs and provider transports in the relevant `orbit-auth-*` integrat
 credential redaction, invalid and boundary input, cancellation, and deny-by-default behavior.
 Credential-bearing live tests must be opt-in and use dedicated non-production identities.
 
-The current local quality matrix passes on CPython 3.11, 3.12, 3.13, and 3.14: all 104 tests,
-Ruff lint and format checks, strict mypy, dependency audits, and wheel/sdist builds pass on each
-interpreter. Editable Core is skipped by pip-audit and is audited in its own repository. Hosted CI
-also installs each built archive into a separate temporary target without resolving dependencies
-and verifies imports from both targets. These are local and hosted package checks; provider
-interoperability remains separate evidence.
+No current test, build, type-check, or dependency-audit result is recorded in this guide. Run the
+commands above against the revision under review. Editable Core is skipped by pip-audit and is
+audited in its own repository. Hosted CI also installs each built archive into a separate temporary
+target without resolving dependencies and verifies imports from both targets. These checks do not
+establish provider interoperability.
 
 ## Release readiness
 
