@@ -43,7 +43,8 @@ application ──> optional provider adapter ──> orbit-auth contracts
   the relevant evaluator at the enforcement point.
 - **OAuth/OIDC contracts** describe provider-neutral authorization data. Network transport,
   redirect handling, PKCE execution, state/nonce persistence, token exchange, and provider failures
-  belong to the corresponding adapter where implemented.
+  belong to the corresponding adapter where implemented. The authorization request model accepts
+  only S256 challenges and validates their 43-character base64url shape; it does not execute PKCE.
 
 ## Trust and enforcement boundaries
 

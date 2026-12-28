@@ -50,6 +50,14 @@ def test_authorization_request_requires_strong_pkce() -> None:
             state="1234567890123456",
             code_challenge="a" * 43,
         )
+    with pytest.raises(ValidationError, match="exactly 43"):
+        OAuthAuthorizationRequest(
+            client_id="client",
+            redirect_uri="https://example.test/callback",
+            state="1234567890123456",
+            code_challenge="a" * 44,
+            code_challenge_method="S256",
+        )
     with pytest.raises(ValidationError):
         OAuthAuthorizationRequest(
             client_id="client",
@@ -200,6 +208,7 @@ def test_authorization_request_rejects_non_local_http_callbacks() -> None:
         {"state": "12345678901234\n56"},
         {"nonce": "nonce\nvalue-123456789"},
         {"code_challenge": "!" + "a" * 42},
+        {"code_challenge": "." + "a" * 42},
         {"client_id": 1},
     ],
 )

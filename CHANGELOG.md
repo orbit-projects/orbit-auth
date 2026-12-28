@@ -5,6 +5,7 @@ before a stable release.
 
 ## Unreleased
 
+- Require S256 PKCE challenges to use the exact 43-character base64url form.
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
 - Document workspace installation because Core and Auth are not available from PyPI.
