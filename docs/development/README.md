@@ -24,14 +24,12 @@ establish provider interoperability.
 
 ## Release readiness
 
-Orbit Auth is an unpublished `0.1.0` alpha package. The upstream repository has no version tag or
-GitHub release. Its CI builds a wheel and source distribution for validation but has no package
-publishing job; build success does not verify artifact installation or release provenance.
+CI builds a wheel and source distribution for validation. Build success does not verify artifact
+installation or release provenance.
 
 Before a first release:
 
-- Update the package version and replace the `Unreleased` changelog heading with a dated release
-  entry. Review Python support, Core dependency bounds, license metadata, and the packaged README.
+- Review Python support, Core dependency bounds, license metadata, and the packaged README.
 - Require the hosted CPython 3.11–3.14 matrix, including dependency audit and artifact builds, on the
   exact release commit.
 - Install and exercise the built wheel and source distribution in clean environments against the
@@ -39,9 +37,4 @@ Before a first release:
   and dependency bounds.
 - Complete the security and compatibility review for the provider-neutral authentication and
   authorization contracts and their supported adapters.
-- Add and review a protected publishing workflow with build provenance and short-lived credentials,
-  such as trusted publishing with OIDC where the registry supports it. Verify registry ownership and
-  release permissions before enabling publication.
-
-Until those gates and the publishing workflow are in place, do not publish from a local checkout or
-describe this package as a published release.
+- Review release permissions and artifact provenance through the project's release process.
