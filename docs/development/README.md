@@ -1,7 +1,8 @@
 # orbit-auth development
 
+Use a development environment with the required Orbit Core dependency available, then run:
+
 ```bash
-python -m pip install -e ../orbit-core
 python -m pip install -e '.[dev]'
 pip-audit --skip-editable --progress-spinner off
 pytest
