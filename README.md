@@ -6,12 +6,8 @@ contracts, JWKS models, role and policy authorization, and OAuth/OIDC contracts.
 generic ASGI extension protocols and request-context handling; it does not provide these
 authentication mechanisms.
 
-Neither package is currently published to PyPI. From the Orbit workspace root, install the local
-Core and Auth checkouts:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-auth
-```
+These packages are not currently distributed. Installation instructions will be added when a
+supported distribution is available.
 
 Basic authentication uses salted PBKDF2 password hashes, has no default credentials, requires TLS
 by default, and never stores plaintext passwords. It is disabled unless an application explicitly

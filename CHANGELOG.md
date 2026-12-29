@@ -9,7 +9,7 @@ before a stable release.
 - Require S256 PKCE challenges to use the exact 43-character base64url form.
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
-- Document workspace installation because Core and Auth are not available from PyPI.
+- Remove checkout-specific installation instructions from public documentation.
 - Make Orbit Auth identity and principal models compatible with Core's shared security context,
   and cover authenticated route authorization through the public ASGI boundary.
 - Introduce provider-neutral authentication and authorization capabilities, including opt-in Basic
