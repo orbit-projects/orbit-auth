@@ -55,9 +55,7 @@ lifecycle, MFA, federation, password reset, or a persistent identity store. Toke
 process-local unless the application supplies a shared store. JWKS types are contracts, not a key
 fetch or rotation service.
 
-This is an **unpublished alpha review candidate**, not a release. The declared runtime range is
-CPython 3.11 through 3.14. Run the documented checks against the exact revision under review; this
-README does not record current test, build, or dependency-audit results. Hosted CI and
+This package is alpha and its API may change. It supports CPython 3.11 through 3.14. Hosted CI and
 provider-specific identity interoperability are separate release gates. Alpha status is not a
 production certification or a substitute for threat modeling and identity-provider validation.
 
