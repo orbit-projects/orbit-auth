@@ -5,6 +5,7 @@ before a stable release.
 
 ## Unreleased
 
+- Remove current package distribution-status wording from the public overview.
 - Remove outdated local test and build results from release guidance.
 - Require S256 PKCE challenges to use the exact 43-character base64url form.
 - Install the built wheel and source distribution into isolated targets and import the installed
